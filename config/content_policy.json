@@ -1,0 +1,24 @@
+{
+  "language": "hi",
+  "page_name": "Cinomanya",
+  "platform": "facebook_reels",
+  "target_daily_reels": 5,
+  "publishing_enabled": false,
+  "require_rights_manifest": true,
+  "require_original_value": true,
+  "allow_unlicensed_third_party_media": false,
+  "allowed_rights_basis": [
+    "owned",
+    "licensed",
+    "written_permission",
+    "verified_public_domain"
+  ],
+  "categories": [
+    "bollywood_commentary",
+    "talk_shows",
+    "interviews",
+    "programs_and_events",
+    "viral_moments",
+    "comedy"
+  ]
+}
