@@ -1,0 +1,29 @@
+name: Cinomanya Hindi Trend Research
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * *" # 08:30 Asia/Kolkata
+
+permissions:
+  contents: read
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Collect Hindi entertainment headlines
+        run: python -m app.trend_research
+      - name: Upload trend candidates
+        uses: actions/upload-artifact@v4
+        with:
+          name: cinomanya-hindi-trend-candidates
+          path: output/trend_candidates.json
+          if-no-files-found: error
+          retention-days: 7
