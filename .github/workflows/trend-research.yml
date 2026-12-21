@@ -21,7 +21,7 @@ jobs:
       - name: Collect Hindi entertainment headlines
         run: python -m app.trend_research
       - name: Upload trend candidates
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: cinomanya-hindi-trend-candidates
           path: output/trend_candidates.json
