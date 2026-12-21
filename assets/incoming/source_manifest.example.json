@@ -1,0 +1,10 @@
+{
+  "file": "source.mp4",
+  "source_platform": "youtube_or_facebook_or_direct",
+  "source_url": "https://example.com/original-video",
+  "rights_basis": "written_permission",
+  "permission_evidence": "Describe the permission/license and where it can be verified.",
+  "creator_credit": "Creator name",
+  "approved_for_editing": true,
+  "approved_for_facebook_republication": true
+}
