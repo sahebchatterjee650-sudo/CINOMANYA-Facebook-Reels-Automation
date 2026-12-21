@@ -31,7 +31,7 @@ def split_caption(text, max_chars=34):
 def make_srt(text, duration):
     parts = split_caption(text)
     if not parts: raise ValueError("Hindi narration is empty")
-    segment = max(2.5, duration / len(parts))
+    segment = duration / len(parts)
     def stamp(seconds):
         ms = int(seconds * 1000); h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000)
         return f"{h:02}:{m:02}:{s:02},{ms:03}"
@@ -81,7 +81,7 @@ def main():
     duration = float(probe.strip())
     make_srt(plan["narration_hi"], duration)
     # Center crop to 9:16, add readable Hindi subtitles, and match the narration duration.
-    vf = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,subtitles=captions.srt:force_style='FontName=Noto Sans Devanagari,FontSize=18,Outline=2,Shadow=1,Alignment=2,MarginV=120'"
+    vf = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,subtitles=output/captions.srt:force_style='FontName=Noto Sans Devanagari,FontSize=18,Outline=2,Shadow=1,Alignment=2,MarginV=120'"
     run(["ffmpeg","-y","-stream_loop","-1","-i",str(raw),"-i",str(VOICE),"-vf",vf,"-t",str(duration),"-r","30","-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p","-c:a","aac","-b:a","128k","-shortest",str(VIDEO)])
     metadata = {
         "title": plan["title"], "caption": plan["caption"],
