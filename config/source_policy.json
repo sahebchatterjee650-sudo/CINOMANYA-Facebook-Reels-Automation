@@ -1,0 +1,25 @@
+{
+  "language": "hi",
+  "discovery_sources": ["youtube", "facebook"],
+  "youtube": {
+    "enabled": true,
+    "mode": "YouTube Data API search metadata only",
+    "search_terms": [
+      "Hindi Bollywood interview",
+      "Hindi comedy talk show",
+      "Hindi celebrity event",
+      "Hindi entertainment viral moment"
+    ]
+  },
+  "facebook": {
+    "enabled": true,
+    "mode": "Connected Page feed metadata only",
+    "requires_page_id_and_page_access_token": true
+  },
+  "media_download": {
+    "allow_platform_ripping": false,
+    "accepted_input": "owner-uploaded or explicitly licensed media file",
+    "required_manifest": "assets/incoming/source_manifest.json"
+  },
+  "publishing_enabled": false
+}
